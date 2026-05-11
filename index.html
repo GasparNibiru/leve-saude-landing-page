@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leve Saúde RJ | Plano de saúde com atendimento próximo</title>
+  <meta name="description" content="Conheça opções da Leve Saúde no Rio de Janeiro. Planos individuais, familiares, empresariais, sênior e dental com cotação rápida pelo WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#2b1239;
+      --purple-2:#3d1b54;
+      --purple-3:#5b2b78;
+      --orange:#ff6b12;
+      --orange-2:#ff8a2b;
+      --blue:#0057b8;
+      --blue-2:#0a74db;
+      --text:#20152b;
+      --muted:#6f6679;
+      --soft:#fbf6ff;
+      --white:#fff;
+      --shadow:0 26px 75px rgba(43,18,57,.16);
+      --shadow-soft:0 14px 42px rgba(43,18,57,.10);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    button,input,select,textarea{font-family:inherit}
+    .container{width:min(1180px,calc(100% - 38px));margin:0 auto}
+    .site-header{position:absolute;top:0;left:0;right:0;z-index:60;padding:12px 0}
+    .header-inner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 14px 8px 18px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 18px 48px rgba(43,18,57,.14);border:1px solid rgba(255,255,255,.76);backdrop-filter:blur(16px)}
+    .brand{display:flex;align-items:center;min-width:170px}.brand img{height:48px;width:auto;object-fit:contain}
+    .nav{display:flex;align-items:center;gap:20px;color:#351546;font-size:13px;font-weight:850}.nav a{opacity:.86;transition:.2s}.nav a:hover{opacity:1;color:var(--orange)}
+    .btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:13px 20px;border-radius:999px;font-weight:900;line-height:1;white-space:nowrap;transition:.2s}.btn:hover{transform:translateY(-2px)}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,var(--orange),#ff8a2b);box-shadow:0 14px 34px rgba(255,107,18,.28)}
+    .btn-purple{color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple-3));box-shadow:0 14px 34px rgba(43,18,57,.24)}
+    .btn-light{color:#321044;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.54);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+    .menu-toggle{display:none;width:42px;height:42px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--orange));align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}.menu-toggle span{width:22px;height:2px;border-radius:99px;background:#fff}
+
+    .hero{position:relative;min-height:100svh;min-height:100vh;padding:92px 0 24px;display:flex;align-items:center;overflow:hidden;background:var(--purple)}
+    .hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(43,18,57,.82) 0%,rgba(43,18,57,.64) 43%,rgba(43,18,57,.22) 100%),url('assets/images/hero-leve-saude-familia.png');background-size:cover;background-position:center;filter:saturate(1.04)}
+    .hero::before{content:"";position:absolute;left:-160px;top:110px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(255,255,255,.15);box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 42px rgba(255,255,255,.024),0 0 0 72px rgba(255,255,255,.018)}
+    .hero::after{content:"";position:absolute;right:-170px;bottom:-180px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 20px rgba(255,255,255,.034),0 0 0 52px rgba(255,255,255,.023),0 0 0 92px rgba(255,255,255,.016)}
+    .hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,390px);gap:clamp(24px,4vw,52px);align-items:center;width:100%}
+    .hero-kicker{display:inline-flex;margin-bottom:11px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.90);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(10px)}
+    .hero h1{max-width:720px;color:#fff;font-size:clamp(38px,5.1vw,66px);line-height:.97;letter-spacing:-.062em;font-weight:900;margin-bottom:12px;text-shadow:0 16px 42px rgba(0,0,0,.28)}
+    .hero h1 span{color:var(--orange-2)}
+    .hero-subtitle{max-width:650px;color:rgba(255,255,255,.88);font-size:clamp(15px,1.65vw,19px);line-height:1.55;font-weight:600;margin-bottom:18px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.hero-actions .btn{min-height:43px;padding:12px 17px;font-size:14px}
+    .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:700px}.hero-point{padding:12px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px);color:#fff}.hero-point strong{display:block;font-size:14px;margin-bottom:3px}.hero-point span{display:block;color:rgba(255,255,255,.73);font-size:11px;line-height:1.4}
+    .hero-form-card{border-radius:26px;padding:18px;background:rgba(255,255,255,.78);box-shadow:0 30px 90px rgba(8,3,24,.30);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(18px)}
+    .form-kicker{display:inline-flex;margin-bottom:8px;padding:6px 10px;border-radius:999px;background:#fff2e9;color:#d94e00;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.hero-form-card h2{font-size:25px;line-height:1.05;letter-spacing:-.045em;color:#241033;margin-bottom:5px}.hero-form-card p{color:var(--muted);font-size:12px;line-height:1.45;margin-bottom:12px}.quote-form{display:grid;gap:9px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.form-group{display:grid;gap:5px}.form-group label{font-size:12px;font-weight:900;color:#342044}.form-group input,.form-group select,.form-group textarea{width:100%;min-height:40px;border:1px solid rgba(60,30,84,.16);border-radius:13px;padding:9px 11px;background:#fbf9fd;color:var(--text);outline:none;font-size:13px}.form-group textarea{min-height:58px;resize:vertical}.hidden{display:none!important}.tiny-note{font-size:11px;line-height:1.38;color:#7b7288}
+
+    .section{padding:82px 0}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:30px}.kicker{display:inline-flex;margin-bottom:11px;color:var(--orange);font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.section-heading h2{font-size:clamp(30px,4.5vw,54px);line-height:1.04;letter-spacing:-.05em;color:#241033;max-width:760px}.section-heading p{max-width:485px;color:var(--muted);line-height:1.65;font-weight:500}.plans-section{background:linear-gradient(180deg,#fff 0%,#fbf6ff 100%)}
+    .products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.product-card{position:relative;overflow:hidden;border-radius:30px;background:#fff;border:1px solid rgba(60,30,84,.10);box-shadow:var(--shadow-soft);padding:24px;display:flex;flex-direction:column;min-height:370px}.product-card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--purple),var(--orange))}.product-tag{display:inline-flex;width:max-content;margin-bottom:14px;padding:7px 10px;border-radius:999px;background:#f1e8f8;color:#4b2267;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.product-card h3{font-size:25px;letter-spacing:-.04em;line-height:1.08;color:#241033;margin-bottom:8px}.product-card .desc{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:17px}.product-price{display:flex;align-items:flex-end;gap:7px;margin:0 0 17px}.product-price small{color:#d65500;font-size:12px;font-weight:900;text-transform:uppercase}.product-price strong{font-size:32px;letter-spacing:-.05em;color:#2b1239}.product-list{display:grid;gap:9px;margin-bottom:18px}.product-list li{list-style:none;display:flex;gap:9px;align-items:flex-start;color:#4b405b;font-size:13px;font-weight:650;line-height:1.42}.product-list li::before{content:"";width:8px;height:8px;flex:0 0 auto;margin-top:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(255,107,18,.11)}.product-card .btn{width:100%;margin-top:auto}.price-note{margin-top:18px;padding:15px 18px;border-radius:20px;background:#fff;border:1px solid rgba(60,30,84,.10);color:#766c82;font-size:13px;line-height:1.55;box-shadow:var(--shadow-soft)}
+
+    .care-section{background:#fff}.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.care-card{border-radius:30px;padding:28px;background:linear-gradient(180deg,#fff,#fbf6ff);border:1px solid rgba(60,30,84,.10);box-shadow:var(--shadow-soft)}.care-card h3{font-size:26px;letter-spacing:-.04em;margin-bottom:10px;color:#241033}.care-card p{color:var(--muted);line-height:1.65;margin-bottom:16px}.care-list{display:grid;gap:10px}.care-list li{list-style:none;display:flex;gap:10px;color:#3f3450;font-weight:650;line-height:1.45}.care-list li::before{content:"";width:9px;height:9px;flex:0 0 auto;margin-top:6px;border-radius:50%;background:var(--orange)}
+
+    .units-section{background:linear-gradient(180deg,#fbf6ff 0%,#fff 100%)}.carousel-shell{position:relative}.units-carousel{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 18px;scrollbar-width:thin;scrollbar-color:rgba(60,30,84,.3) transparent}.units-carousel::-webkit-scrollbar{height:8px}.units-carousel::-webkit-scrollbar-thumb{border-radius:999px;background:rgba(60,30,84,.28)}.unit-card{scroll-snap-align:start;border-radius:30px;background:#fff;box-shadow:var(--shadow-soft);border:1px solid rgba(60,30,84,.10);overflow:hidden}.unit-img{height:230px;background:#eee;overflow:hidden}.unit-img img{width:100%;height:100%;object-fit:cover;transition:.35s}.unit-card:hover .unit-img img{transform:scale(1.05)}.unit-body{padding:20px}.unit-badge{display:inline-flex;margin-bottom:10px;padding:7px 10px;border-radius:999px;background:#f1e8f8;color:#4b2267;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.unit-body h3{font-size:21px;letter-spacing:-.035em;color:#241033;margin-bottom:8px}.unit-body p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:14px}.unit-meta{display:grid;gap:8px}.unit-meta span{display:flex;align-items:center;gap:9px;color:#4b405b;font-size:13px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 auto}.carousel-controls{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}.carousel-btn{width:46px;height:46px;border-radius:999px;border:1px solid rgba(60,30,84,.14);background:#fff;color:var(--purple);box-shadow:var(--shadow-soft);cursor:pointer;font-size:24px;font-weight:900;transition:.2s}.carousel-btn:hover{background:var(--purple);color:#fff;transform:translateY(-2px)}
+
+    .benefits{background:#fff}.benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.benefit-card{border-radius:26px;padding:22px;background:#fff;border:1px solid rgba(60,30,84,.10);box-shadow:var(--shadow-soft)}.benefit-icon{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:linear-gradient(135deg,var(--purple),var(--orange));color:#fff}.benefit-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.benefit-card h3{font-size:19px;color:#241033;letter-spacing:-.03em;margin-bottom:8px}.benefit-card p{color:var(--muted);font-size:14px;line-height:1.58}
+    .cta-section{padding:82px 0;background:linear-gradient(135deg,#2b1239,#4b2267 58%,#ff6b12);color:#fff}.cta-box{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center}.cta-box h2{font-size:clamp(31px,5vw,56px);line-height:1.03;letter-spacing:-.055em;margin-bottom:15px}.cta-box p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.7;max-width:750px}.cta-mini{border-radius:28px;padding:24px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);display:grid;gap:14px}.cta-mini strong{font-size:22px;letter-spacing:-.03em}.cta-mini span{color:rgba(255,255,255,.78);line-height:1.5;font-weight:550}
+    .footer{background:#1b0d25;color:rgba(255,255,255,.74);padding:58px 0 24px}.footer-grid{display:grid;grid-template-columns:1.25fr .8fr .8fr;gap:32px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.10)}.footer-logo{height:54px;margin-bottom:16px;filter:brightness(0) invert(1);opacity:.95}.footer p{max-width:420px;line-height:1.7}.footer h4{color:#fff;margin-bottom:14px}.footer ul{display:grid;gap:10px}.footer li{list-style:none}.footer-bottom{display:flex;justify-content:space-between;gap:18px;padding-top:22px;font-size:13px}
+    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:80;width:74px;height:74px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.24));transition:.2s}.whatsapp-float:hover{transform:translateY(-4px) scale(1.03)}.whatsapp-float img{width:74px;height:74px;object-fit:contain}.whatsapp-notification{position:absolute;right:4px;top:3px;width:18px;height:18px;border-radius:999px;background:#ff3158;border:3px solid #fff;animation:pulse 1.8s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,49,88,.48)}70%{box-shadow:0 0 0 12px rgba(255,49,88,0)}100%{box-shadow:0 0 0 0 rgba(255,49,88,0)}}
+
+    @media (max-width:1080px){.nav{display:none}.menu-toggle{display:flex}.header-actions .btn{display:none}.nav.open{position:fixed;left:16px;right:16px;top:86px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px;border-radius:24px;background:#fff;box-shadow:0 26px 70px rgba(43,18,57,.20)}.nav.open a{padding:14px;border-radius:15px}.hero{min-height:auto;padding:92px 0 40px}.hero-layout{grid-template-columns:1fr}.hero-form-card{max-width:650px}.products-grid,.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.care-grid{grid-template-columns:1fr}.units-carousel{grid-auto-columns:calc((100% - 20px)/2)}.cta-box{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:780px){.container{width:min(100% - 24px,1180px)}.site-header{padding:8px 0}.header-inner{height:58px;border-radius:20px;padding:7px 10px 7px 12px}.brand img{height:39px}.hero{padding:84px 0 34px;align-items:flex-end}.hero-bg{background-image:linear-gradient(180deg,rgba(43,18,57,.34) 0%,rgba(43,18,57,.62) 45%,rgba(43,18,57,.82) 100%),url('assets/images/hero-leve-saude-familia.png');background-position:center center}.hero h1{font-size:clamp(33px,10.5vw,45px);line-height:1;margin-bottom:10px}.hero-subtitle{font-size:15px;margin-bottom:15px}.hero-actions{display:grid}.hero-actions .btn{width:100%}.hero-points{grid-template-columns:1fr;gap:8px}.hero-point{padding:11px}.hero-form-card{padding:16px;border-radius:22px}.form-row{grid-template-columns:1fr}.section{padding:58px 0}.section-heading{display:grid;gap:12px;margin-bottom:22px}.section-heading h2{font-size:clamp(27px,9vw,36px)}.products-grid,.benefit-grid{grid-template-columns:1fr}.product-card{min-height:auto;padding:20px;border-radius:24px}.product-price strong{font-size:29px}.units-carousel{grid-auto-columns:88%;gap:14px}.carousel-controls{justify-content:center}.unit-img{height:205px}.cta-section{padding:58px 0}.cta-mini{padding:20px}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.whatsapp-float{width:64px;height:64px;right:14px;bottom:14px}.whatsapp-float img{width:64px;height:64px}}
+    @media (min-width:1180px) and (max-height:760px){.hero{padding-top:84px;padding-bottom:20px}.hero h1{font-size:clamp(35px,4.7vw,58px)}.hero-subtitle{font-size:15px;margin-bottom:14px}.hero-points{display:none}.hero-form-card{padding:16px}.hero-form-card h2{font-size:23px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Leve Saúde"><img src="assets/images/logo-leve-saude.png" alt="Leve Saúde"></a>
+        <nav class="nav" id="mainNav" aria-label="Menu principal">
+          <a href="#inicio">Início</a>
+          <a href="#produtos">Planos</a>
+          <a href="#cuidado">Cuidado Leve</a>
+          <a href="#unidades">Unidades</a>
+          <a href="#beneficios">Benefícios</a>
+        </nav>
+        <div class="header-actions">
+          <button class="btn btn-primary open-quote" data-plan="Cotação Leve Saúde">Cotar agora</button>
+          <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <span class="hero-kicker">Leve Saúde no Rio de Janeiro</span>
+            <h1>Seu cuidado pode ser mais <span>leve</span>, próximo e acessível</h1>
+            <p class="hero-subtitle">Conheça opções da Leve Saúde para pessoa física, família, sênior, MEI e empresas. Compare o produto ideal para sua rotina e receba orientação pelo WhatsApp antes de contratar.</p>
+            <div class="hero-actions">
+              <button class="btn btn-light open-quote" data-plan="Simulação Leve Saúde">Simular meu plano</button>
+              <a class="btn btn-purple" href="#produtos">Ver produtos e preços</a>
+            </div>
+            <div class="hero-points" aria-label="Destaques Leve Saúde">
+              <div class="hero-point"><strong>Rede regional</strong><span>Clínicas e unidades no RJ para facilitar o atendimento.</span></div>
+              <div class="hero-point"><strong>Planos variados</strong><span>Top 100, Top 200, Top 300, Top 400, Sênior, Fácil e Dental.</span></div>
+              <div class="hero-point"><strong>Cotação orientada</strong><span>Você entende valores, regras e melhor opção para seu perfil.</span></div>
+            </div>
+          </div>
+
+          <aside class="hero-form-card" aria-label="Formulário de cotação Leve Saúde">
+            <span class="form-kicker">Cotação rápida</span>
+            <h2>Receba uma simulação</h2>
+            <p>Preencha os dados e fale com um consultor pelo WhatsApp.</p>
+            <form id="heroQuoteForm" class="quote-form">
+              <div class="form-group"><label for="nameInput">Nome</label><input id="nameInput" type="text" placeholder="Digite seu nome" required></div>
+              <div class="form-group"><label for="phoneInput">WhatsApp</label><input id="phoneInput" type="tel" placeholder="Ex: 21 99999-9999" required></div>
+              <div class="form-group"><label for="agesInput">Idade das pessoas</label><textarea id="agesInput" placeholder="Ex: 34, 32 e 6 anos" required></textarea></div>
+              <div class="form-row">
+                <div class="form-group"><label for="productInput">Produto de interesse</label><select id="productInput" required><option value="">Selecione</option><option>Leve Top 100</option><option>Leve Top 200</option><option>Leve Top 300</option><option>Leve Top 400</option><option>Leve Premium Sênior</option><option>Fácil Ambulatorial</option><option>Leve Dental</option><option>Ainda não sei</option></select></div>
+                <div class="form-group"><label for="cnpjSelect">Possui CNPJ?</label><select id="cnpjSelect" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
+              </div>
+              <div class="form-group hidden" id="cnpjGroup"><label for="cnpjInput">CNPJ</label><input id="cnpjInput" type="text" placeholder="Digite o CNPJ"></div>
+              <button class="btn btn-primary" type="submit">Enviar para WhatsApp</button>
+              <p class="tiny-note">Valores e contratação dependem da idade, região, quantidade de vidas e regras vigentes da operadora.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plans-section" id="produtos">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="kicker">Produtos Leve Saúde</span><h2>Escolha o plano que combina com sua rotina</h2></div>
+          <p>Os cards abaixo mostram preços iniciais de referência. Para saber o valor correto por idade e perfil de contratação, solicite a cotação personalizada.</p>
+        </div>
+        <div class="products-grid">
+          <article class="product-card"><span class="product-tag">Empresarial</span><h3>Leve Top 100</h3><p class="desc">Para quem quer consultas, exames, pronto-socorro 24h e internações eletivas com valor mais acessível.</p><div class="product-price"><small>a partir de</small><strong>R$ 150,81</strong></div><ul class="product-list"><li>Plano QC empresarial com coparticipação</li><li>Referência 19 a 23 anos, a partir de 2 vidas</li><li>Boa opção para MEI e pequenas empresas</li></ul><button class="btn btn-primary open-quote" data-plan="Leve Top 100">Cotar Top 100</button></article>
+          <article class="product-card"><span class="product-tag">Empresarial</span><h3>Leve Top 200</h3><p class="desc">Produto completo e acessível para cuidar de você, da família ou da equipe da empresa.</p><div class="product-price"><small>a partir de</small><strong>R$ 187,82</strong></div><ul class="product-list"><li>Plano QC empresarial com coparticipação</li><li>Referência 19 a 23 anos, a partir de 2 vidas</li><li>Equilíbrio entre preço e cobertura</li></ul><button class="btn btn-primary open-quote" data-plan="Leve Top 200">Cotar Top 200</button></article>
+          <article class="product-card"><span class="product-tag">Empresarial</span><h3>Leve Top 300</h3><p class="desc">Para quem busca uma estrutura mais completa, com mais conforto e benefícios no uso do plano.</p><div class="product-price"><small>a partir de</small><strong>R$ 267,47</strong></div><ul class="product-list"><li>Plano QP empresarial com coparticipação</li><li>Referência 19 a 23 anos, a partir de 2 vidas</li><li>Indicado para quem valoriza quarto particular</li></ul><button class="btn btn-primary open-quote" data-plan="Leve Top 300">Cotar Top 300</button></article>
+          <article class="product-card"><span class="product-tag">Mais completo</span><h3>Leve Top 400</h3><p class="desc">A opção mais robusta da linha Top, indicada para quem procura um padrão superior de cuidado.</p><div class="product-price"><small>a partir de</small><strong>R$ 332,59</strong></div><ul class="product-list"><li>Plano QP empresarial com coparticipação</li><li>Referência 19 a 23 anos, a partir de 2 vidas</li><li>Foco em cobertura mais completa</li></ul><button class="btn btn-primary open-quote" data-plan="Leve Top 400">Cotar Top 400</button></article>
+          <article class="product-card"><span class="product-tag">Sênior</span><h3>Leve Premium Sênior</h3><p class="desc">Plano pensado para quem chegou aos 44 anos e deseja atendimento próximo e acompanhamento de saúde.</p><div class="product-price"><small>a partir de</small><strong>R$ 1.202,53</strong></div><ul class="product-list"><li>Referência 44 a 48 anos</li><li>Produto individual com quarto particular</li><li>Indicado para público sênior no RJ</li></ul><button class="btn btn-primary open-quote" data-plan="Leve Premium Sênior">Cotar Sênior</button></article>
+          <article class="product-card"><span class="product-tag">Ambulatorial</span><h3>Fácil</h3><p class="desc">Plano ambulatorial para quem quer consultas, exames e cuidado de rotina com mensalidade menor.</p><div class="product-price"><small>a partir de</small><strong>R$ 106,42</strong></div><ul class="product-list"><li>Referência empresarial ambulatorial</li><li>Produto com coparticipação</li><li>Alternativa para reduzir custo mensal</li></ul><button class="btn btn-primary open-quote" data-plan="Fácil Ambulatorial">Cotar Fácil</button></article>
+        </div>
+        <p class="price-note">Referências públicas divulgadas pela Leve Saúde para planos específicos. O preço final pode mudar conforme idade, tipo de contratação, região, coparticipação, acomodação, quantidade de vidas e vigência da tabela.</p>
+      </div>
+    </section>
+
+    <section class="section care-section" id="cuidado">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="kicker">Cuidado Leve</span><h2>Mais do que preço, o plano precisa funcionar no dia a dia</h2></div>
+          <p>A Leve Saúde comunica uma proposta de cuidado com rede própria, atendimento digital e serviços que ajudam o beneficiário a resolver demandas de saúde com mais praticidade.</p>
+        </div>
+        <div class="care-grid">
+          <article class="care-card"><h3>Para quem quer atendimento próximo</h3><p>A rede de clínicas e unidades no Rio de Janeiro ajuda o cliente a ter acesso a consultas, exames e acompanhamento sem depender apenas de grandes hospitais.</p><ul class="care-list"><li>Unidades em regiões estratégicas do RJ</li><li>Apoio para consultas e exames de rotina</li><li>Boa comunicação para famílias, idosos e empresas</li></ul></article>
+          <article class="care-card"><h3>Para quem quer orientação antes de contratar</h3><p>Nem sempre o plano mais barato é o melhor para cada perfil. A cotação ajuda a comparar idade, CNPJ, número de vidas, produto, rede e coparticipação.</p><ul class="care-list"><li>Análise para PF, família, MEI e PME</li><li>Explicação das diferenças entre Top 100, 200, 300 e 400</li><li>Atendimento pelo WhatsApp para tirar dúvidas</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section units-section" id="unidades">
+      <div class="container">
+        <div class="section-heading"><div><span class="kicker">Rede e unidades</span><h2>Clínicas e pontos de atendimento Leve Saúde</h2></div><p>Conheça algumas unidades e regiões de atendimento que fortalecem a presença da Leve Saúde no Rio de Janeiro.</p></div>
+        <div class="carousel-shell"><div class="units-carousel" id="unitsCarousel">
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_copacabana.png" alt="Leve Saúde Copacabana"></div><div class="unit-body"><span class="unit-badge">Unidade</span><h3>Copacabana</h3><p>Unidade em região estratégica da Zona Sul, facilitando o acesso de moradores e trabalhadores da região.</p><div class="unit-meta"><span><i class="dot"></i>Zona Sul do Rio</span><span><i class="dot"></i>Atendimento regional</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_penha.png" alt="Leve Clínica Penha"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Penha</h3><p>Estrutura clínica para atendimento na Zona Norte, com acesso prático para bairros próximos.</p><div class="unit-meta"><span><i class="dot"></i>Zona Norte</span><span><i class="dot"></i>Consultas e orientação</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_taquara.png" alt="Leve Clínica Taquara"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Taquara</h3><p>Atendimento em Jacarepaguá/Taquara, região com forte procura por planos acessíveis.</p><div class="unit-meta"><span><i class="dot"></i>Jacarepaguá</span><span><i class="dot"></i>Rede regional Leve</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_tijuca_ii.png" alt="Leve Tijuca II"></div><div class="unit-body"><span class="unit-badge">Unidade</span><h3>Tijuca II</h3><p>Unidade de apoio para moradores da Tijuca e bairros próximos, reforçando presença na região.</p><div class="unit-meta"><span><i class="dot"></i>Tijuca</span><span><i class="dot"></i>Localização urbana</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_duque_de_caxias.png" alt="Leve Duque de Caxias"></div><div class="unit-body"><span class="unit-badge">Unidade</span><h3>Duque de Caxias</h3><p>Opção para quem busca atendimento na Baixada Fluminense com acesso mais próximo.</p><div class="unit-meta"><span><i class="dot"></i>Baixada Fluminense</span><span><i class="dot"></i>Atendimento regional</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_botafogo.png" alt="Leve Botafogo"></div><div class="unit-body"><span class="unit-badge">Unidade</span><h3>Botafogo</h3><p>Localização de fácil acesso para beneficiários da Zona Sul e regiões próximas.</p><div class="unit-meta"><span><i class="dot"></i>Zona Sul</span><span><i class="dot"></i>Unidade de atendimento</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_clinica_barra_tijuca.png" alt="Leve Clínica Barra da Tijuca"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Barra da Tijuca</h3><p>Estrutura para clientes da Barra e Zona Oeste, valorizando conveniência e cuidado.</p><div class="unit-meta"><span><i class="dot"></i>Zona Oeste</span><span><i class="dot"></i>Clínica Leve</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_clinica_campo_grande.png" alt="Leve Clínica Campo Grande"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Campo Grande</h3><p>Atendimento para uma das regiões mais populosas do Rio, com foco em acesso e praticidade.</p><div class="unit-meta"><span><i class="dot"></i>Zona Oeste</span><span><i class="dot"></i>Consultas e suporte</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_clinica_centro.png" alt="Leve Clínica Centro"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Centro</h3><p>Unidade central para facilitar o atendimento de quem trabalha ou circula pela região.</p><div class="unit-meta"><span><i class="dot"></i>Centro do Rio</span><span><i class="dot"></i>Localização estratégica</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_clinica_madureura.png" alt="Leve Clínica Madureira"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Madureira</h3><p>Presença na Zona Norte, importante para famílias e empresas da região.</p><div class="unit-meta"><span><i class="dot"></i>Zona Norte</span><span><i class="dot"></i>Rede próxima</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_clinica_nova_iguacu.png" alt="Leve Clínica Nova Iguaçu"></div><div class="unit-body"><span class="unit-badge">Clínica</span><h3>Nova Iguaçu</h3><p>Unidade para atendimento na Baixada, importante para beneficiários fora da capital.</p><div class="unit-meta"><span><i class="dot"></i>Baixada Fluminense</span><span><i class="dot"></i>Clínica Leve</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_niteroi_edificio_aurelino_leal_centrou.png" alt="Leve Niterói Centro"></div><div class="unit-body"><span class="unit-badge">Unidade</span><h3>Niterói Centro</h3><p>Atendimento para Niterói e região, ampliando a presença da rede fora da cidade do Rio.</p><div class="unit-meta"><span><i class="dot"></i>Niterói</span><span><i class="dot"></i>Centro</span></div></div></article>
+          <article class="unit-card"><div class="unit-img"><img src="assets/images/leve_tijuca.png" alt="Leve Tijuca"></div><div class="unit-body"><span class="unit-badge">Unidade</span><h3>Tijuca</h3><p>Ambiente de atendimento com recepção e estrutura para beneficiários da região.</p><div class="unit-meta"><span><i class="dot"></i>Tijuca</span><span><i class="dot"></i>Unidade Leve</span></div></div></article>
+        </div><div class="carousel-controls"><button class="carousel-btn" data-carousel="unitsCarousel" data-dir="-1" aria-label="Voltar">‹</button><button class="carousel-btn" data-carousel="unitsCarousel" data-dir="1" aria-label="Avançar">›</button></div></div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="beneficios">
+      <div class="container">
+        <div class="section-heading"><div><span class="kicker">Benefícios</span><h2>Por que escolher a Leve Saúde?</h2></div><p>Uma comunicação objetiva para quem quer entender o valor do plano antes de pedir uma simulação.</p></div>
+        <div class="benefit-grid">
+          <div class="benefit-card"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.7-7 11-7 11z"></path></svg></div><h3>Atenção Primária</h3><p>Acompanhamento para cuidar da saúde com orientação, prevenção e proximidade.</p></div>
+          <div class="benefit-card"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg></div><h3>PA Digital</h3><p>Teleconsulta e pronto atendimento virtual para resolver demandas sem sair de casa.</p></div>
+          <div class="benefit-card"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M20 19H4"></path><path d="m7 15 4-4 3 3 5-7"></path></svg></div><h3>Custo-benefício</h3><p>Produtos com diferentes níveis para ajustar cobertura, rede e mensalidade.</p></div>
+          <div class="benefit-card"><div class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="7" r="4"></circle><path d="M20 8v6"></path><path d="M23 11h-6"></path></svg></div><h3>Para vários perfis</h3><p>Opções para pessoa física, familiar, sênior, MEI, CNPJ e plano odontológico.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container"><div class="cta-box"><div><span class="kicker">Cotação Leve Saúde</span><h2>Descubra qual produto faz mais sentido para você</h2><p>Informe sua idade, quantidade de pessoas e se possui CNPJ. A simulação ajuda a comparar custo, rede, coparticipação e tipo de acomodação antes da contratação.</p></div><div class="cta-mini"><strong>Atendimento pelo WhatsApp</strong><span>Receba orientação para escolher entre Leve Top 100, 200, 300, 400, Premium Sênior, Fácil ou Dental.</span><button class="btn btn-primary open-quote" data-plan="Atendimento Leve Saúde">Solicitar cotação</button></div></div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><img class="footer-logo" src="assets/images/logo-leve-saude.png" alt="Leve Saúde"><p>Planos de saúde Leve Saúde no Rio de Janeiro, com orientação para encontrar o produto mais adequado ao seu perfil.</p></div>
+        <div><h4>Produtos</h4><ul><li>Leve Top 100</li><li>Leve Top 200</li><li>Leve Top 300</li><li>Leve Top 400</li><li>Leve Premium Sênior</li></ul></div>
+        <div><h4>Atendimento</h4><ul><li>WhatsApp: (21) 96697-1072</li><li>Cotação para PF, família e CNPJ</li><li>Valores sujeitos à análise</li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Leve Saúde. Página de cotação consultiva.</span><span>Valores referenciais. Consulte a tabela vigente.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsappFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <span class="whatsapp-notification" aria-hidden="true"></span>
+    <img src="assets/images/botao-flutuante-whatsapp.png" alt="WhatsApp">
+  </a>
+
+  <script>
+    const whatsappNumber = '5521966971072';
+    const mainNav = document.getElementById('mainNav');
+    const menuToggle = document.getElementById('menuToggle');
+    const cnpjSelect = document.getElementById('cnpjSelect');
+    const cnpjGroup = document.getElementById('cnpjGroup');
+    const cnpjInput = document.getElementById('cnpjInput');
+    const productInput = document.getElementById('productInput');
+    const form = document.getElementById('heroQuoteForm');
+    const whatsappFloat = document.getElementById('whatsappFloat');
+
+    function buildWhatsAppLink(message){
+      return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    whatsappFloat.href = buildWhatsAppLink('Olá! Quero fazer uma cotação da Leve Saúde.');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded','false');
+      });
+    });
+
+    cnpjSelect.addEventListener('change', () => {
+      const hasCnpj = cnpjSelect.value === 'Sim';
+      cnpjGroup.classList.toggle('hidden', !hasCnpj);
+      cnpjInput.required = hasCnpj;
+    });
+
+    document.querySelectorAll('.open-quote').forEach(button => {
+      button.addEventListener('click', () => {
+        const plan = button.dataset.plan || 'Leve Saúde';
+        if(productInput){ productInput.value = plan.includes('Leve') || plan.includes('Fácil') ? plan : 'Ainda não sei'; }
+        document.getElementById('inicio').scrollIntoView({behavior:'smooth'});
+        setTimeout(() => document.getElementById('nameInput').focus(), 450);
+      });
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const ages = document.getElementById('agesInput').value.trim();
+      const product = productInput.value;
+      const hasCnpj = cnpjSelect.value;
+      const cnpj = cnpjInput.value.trim();
+      const message = `Olá! Quero uma cotação da Leve Saúde.%0A%0ANome: ${name}%0AWhatsApp: ${phone}%0AIdades: ${ages}%0AProduto de interesse: ${product}%0APossui CNPJ: ${hasCnpj}${hasCnpj === 'Sim' ? `%0ACNPJ: ${cnpj}` : ''}%0A%0APode me ajudar com os valores e a melhor opção?`;
+      window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    });
+
+    document.querySelectorAll('.carousel-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const carousel = document.getElementById(button.dataset.carousel);
+        const dir = Number(button.dataset.dir);
+        carousel.scrollBy({left: dir * Math.min(420, carousel.clientWidth * 0.9), behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
